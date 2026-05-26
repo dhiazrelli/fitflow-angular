@@ -1,0 +1,42 @@
+<div class="workout-list-container">
+  <header>
+    <h1>My Workouts</h1>
+    <a routerLink="/workouts/new" class="btn-primary">+ New Workout</a>
+  </header>
+
+  <div class="filters">
+    <button [class.active]="selectedType === 'all'" (click)="selectedType = 'all'">All</button>
+    <button [class.active]="selectedType === 'strength'" (click)="selectedType = 'strength'">Strength</button>
+    <button [class.active]="selectedType === 'cardio'" (click)="selectedType = 'cardio'">Cardio</button>
+    <button [class.active]="selectedType === 'flexibility'" (click)="selectedType = 'flexibility'">Flexibility</button>
+  </div>
+
+  <div class="workouts-grid">
+    @for (workout of filteredWorkouts; track workout.id) {
+      <div class="workout-card" [routerLink]="['/workouts', workout.id]">
+        <div class="workout-header">
+          <span class="workout-type" [ngClass]="workout.type">{{ workout.type }}</span>
+          <span class="workout-date">{{ workout.date | date:'shortDate' }}</span>
+        </div>
+        <div class="workout-details">
+          <div class="detail-item">
+            <span class="label">Exercises</span>
+            <span class="value">{{ workout.exercises.length }}</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Duration</span>
+            <span class="value">{{ workout.duration }} min</span>
+          </div>
+        </div>
+        @if (workout.notes) {
+          <p class="workout-notes">{{ workout.notes }}</p>
+        }
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>No workouts found. Start logging your workouts!</p>
+        <a routerLink="/workouts/new" class="btn-primary">Log First Workout</a>
+      </div>
+    }
+  </div>
+</div>

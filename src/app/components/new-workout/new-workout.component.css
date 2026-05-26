@@ -1,0 +1,206 @@
+/* 🏋️ Premium New Workout Container */
+.new-workout-container {
+    padding: 3rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    min-height: 100vh;
+    animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.new-workout-container h1 {
+    color: var(--text-white);
+    margin-bottom: 3rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.02em;
+}
+
+/* ✨ Premium Form Section */
+.form-section {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    padding: 3rem;
+    border-radius: var(--radius-2xl);
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-2xl), 0 0 0 1px rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient-primary);
+    box-shadow: 0 2px 12px var(--neon-purple);
+}
+
+.form-section h2 {
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 🎯 Enhanced Exercise Cards */
+.exercise-card {
+    background: linear-gradient(135deg, rgba(248, 250, 252, 1) 0%, rgba(241, 245, 249, 1) 100%);
+    padding: 2rem;
+    border-radius: var(--radius-xl);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.exercise-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--gradient-primary);
+    transition: width 0.4s ease;
+    pointer-events: none;
+}
+
+.exercise-card:hover {
+    transform: translateX(8px);
+}
+
+.exercise-card:hover::before {
+    width: 100%;
+    opacity: 0.05;
+}
+
+.exercise-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.exercise-header h3 {
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+/* 📊 Sets Section Styling */
+.sets-section {
+    margin-top: 1.5rem;
+}
+
+.sets-section>label {
+    display: block;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.set-row {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.set-row span {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.set-row input {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.set-row input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px hsla(262, 83%, 58%, 0.1), var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* 🎨 Premium Button Styles */
+.btn-secondary-sm,
+.btn-danger-sm,
+.btn-sm {
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-danger-sm,
+.btn-sm {
+    background: linear-gradient(135deg, var(--error-color), hsl(0, 84%, 50%));
+    color: var(--text-white);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px var(--error-glow);
+}
+
+.btn-danger-sm:hover,
+.btn-sm:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 20px var(--error-glow);
+}
+
+.btn-sm {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8125rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .new-workout-container {
+        padding: 2rem 1.25rem;
+    }
+
+    .form-section {
+        padding: 2rem;
+    }
+
+    .set-row {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

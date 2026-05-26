@@ -1,0 +1,85 @@
+<div class="new-workout-container">
+  <h1>Log New Workout</h1>
+
+  <form #f="ngForm" (ngSubmit)="submit(f)">
+    <div class="form-section">
+      <h2>Workout Details</h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input ngModel name="date" type="date" [value]="(Date.now() | date:'yyyy-MM-dd')" required>
+        </div>
+
+        <div class="form-group">
+          <label>Type</label>
+          <select ngModel name="type" required>
+            <option value="strength">Strength</option>
+            <option value="cardio">Cardio</option>
+            <option value="flexibility">Flexibility</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Duration (minutes)</label>
+          <input ngModel name="duration" type="number" placeholder="60" required>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2>Exercises</h2>
+      
+      @for (exercise of exercises; track i; let i = $index) {
+        <div class="exercise-card">
+          <div class="exercise-header">
+            <h3>Exercise {{ i + 1 }}</h3>
+            @if (exercises.length > 1) {
+              <button type="button" (click)="removeExercise(i)" class="btn-danger-sm">Remove</button>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Exercise Name</label>
+              <input [(ngModel)]="exercise.name" [name]="'exercise_name_' + i" type="text" placeholder="Bench Press" required>
+            </div>
+
+            <div class="form-group">
+              <label>Muscle Group</label>
+              <input [(ngModel)]="exercise.muscleGroup" [name]="'muscle_group_' + i" type="text" placeholder="Chest">
+            </div>
+          </div>
+
+          <div class="sets-section">
+            <label>Sets</label>
+            @for (set of exercise.sets; track j; let j = $index) {
+              <div class="set-row">
+                <span>Set {{ j + 1 }}</span>
+                <input [(ngModel)]="set.reps" [name]="'reps_' + i + '_' + j" type="number" placeholder="Reps" min="1">
+                <input [(ngModel)]="set.weight" [name]="'weight_' + i + '_' + j" type="number" placeholder="Weight (kg)" min="0">
+                @if (exercise.sets.length > 1) {
+                  <button type="button" (click)="removeSet(i, j)" class="btn-sm">-</button>
+                }
+              </div>
+            }
+            <button type="button" (click)="addSet(i)" class="btn-secondary-sm">+ Add Set</button>
+          </div>
+        </div>
+      }
+
+      <button type="button" (click)="addExercise()" class="btn-secondary">+ Add Exercise</button>
+    </div>
+
+    <div class="form-section">
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea ngModel name="notes" rows="3" placeholder="How did it go?"></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Save Workout</button>
+    </div>
+  </form>
+</div>

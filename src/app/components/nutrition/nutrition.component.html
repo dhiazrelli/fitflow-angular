@@ -1,0 +1,80 @@
+<div class="nutrition-container">
+  <h1>Nutrition Tracker</h1>
+
+  <div class="daily-progress">
+    <h2>Today's Progress</h2>
+    
+    <div class="progress-item">
+      <div class="progress-header">
+        <span>Calories</span>
+        <span>{{ nutritionService.todayCalories() }} / {{ nutritionService.dailyGoals().calories }}</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="calorieProgress"></div>
+      </div>
+    </div>
+
+    <div class="progress-item">
+      <div class="progress-header">
+        <span>Protein</span>
+        <span>{{ nutritionService.todayProtein() }}g / {{ nutritionService.dailyGoals().protein }}g</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="proteinProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="add-meal-section">
+    <h2>Log Meal</h2>
+    <form #f="ngForm" (ngSubmit)="addMeal(f)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Meal Name</label>
+          <input ngModel name="name" type="text" placeholder="Chicken & Rice" required>
+        </div>
+
+        <div class="form-group">
+          <label>Calories</label>
+          <input ngModel name="calories" type="number" placeholder="500" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Protein (g)</label>
+          <input ngModel name="protein" type="number" placeholder="40" required>
+        </div>
+
+        <div class="form-group">
+          <label>Carbs (g)</label>
+          <input ngModel name="carbs" type="number" placeholder="50" required>
+        </div>
+
+        <div class="form-group">
+          <label>Fats (g)</label>
+          <input ngModel name="fats" type="number" placeholder="15" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Add Meal</button>
+    </form>
+  </div>
+
+  <div class="meals-list">
+    <h2>Today's Meals</h2>
+    @for (meal of nutritionService.todayMeals(); track meal.id) {
+      <div class="meal-card">
+        <div class="meal-name">{{ meal.name }}</div>
+        <div class="meal-macros">
+          <span>{{ meal.calories }} cal</span>
+          <span>P: {{ meal.protein }}g</span>
+          <span>C: {{ meal.carbs }}g</span>
+          <span>F: {{ meal.fats }}g</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-state">No meals logged today</p>
+    }
+  </div>
+</div>
